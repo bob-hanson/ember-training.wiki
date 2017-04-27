@@ -1,5 +1,6 @@
 These are the main hooks of interest.
 `
+      
       beforeModel: function (transition) {
         // any state you want in place before the model is initialized, 
         // this is called before any model promises are resolved
