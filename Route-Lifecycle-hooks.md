@@ -1,43 +1,32 @@
-`  activate: function () {
+`  
+  activate: function () {
     //no longer enter
     this._super();
     only called once on entering a route. 
   },
 
-  beforeModel: function () {
+  beforeModel: function (transition) {
     // any state you want in place before the model is initialized, this is called before any model promises are resolved
     // also could be used to conditionally prevent access to a route by throwing transition.abort
   },
 
-  model: function () {
-    // interesting note, if you tranisition into a route via a dynamic route segment this will never 
-    // not get called because the model will have already been specified ie {{#link-to 'article' article}}
-    // in that case use beforeModel or afterModel
+  model: function (params, transition) {
+    // setup the model for the current segment, if a model was provided by the transition via link-to etc.. 
+    // this hook gets skipped. 
   },
 
-  afterModel: function () {
-    //anything that may need to reference a model
-  },
-
-  serialize: function () {
-    // setup any dynamic routes
-  },
-
-  setupController: function () {
+  setupController: function (controller, model) {
     // set additional properties on the controller, or override it’s content.
   },
 
-  renderTemplate: function () {
-    // can be useful for setting up third party libraries. with a call to this._super
-    //also could be used to setup a non-default template without super
+  afterModel: function (model, transition) {
+    //anything that may need to reference a model
   },
 
-  deactivate: function () {
-    this._super();
-    //no longer exit
-  }
+
 
   actions: {
+
     willTransition: function () {
       //can be used to prevent a transition on make sure some state is ready for the next route
     },
@@ -45,4 +34,5 @@
     didTransition: function () {
       //can be used to do teardown and cleanup, or call state management hooks
     }
-  }`
+  }
+`
