@@ -1,4 +1,4 @@
-  activate: function () {
+`  activate: function () {
     //no longer enter
     this._super();
     only called once on entering a route. 
@@ -45,4 +45,4 @@
     didTransition: function () {
       //can be used to do teardown and cleanup, or call state management hooks
     }
-  }
+  }`
